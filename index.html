@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panamá 2027</title>
+<meta name="description" content="Planejamento compartilhado da viagem ao Panamá: checklist, roteiro dia a dia e arquivos.">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panamá 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Panamá 2027</h1><div class="sub">05 a 15 de fevereiro · Carnaval · roteiro Carpe Diem</div></div>
+   <div class="count"><b id="cd">–</b><span id="cdl">dias para embarcar</span></div>
+  </div>
+  <div class="prog"><span id="pt">Carregando…</span><div class="bar"><i id="pb"></i></div></div>
+  <div class="strip" id="strip"></div>
+  <div class="legend" id="legend"></div>
+ </div>
+</header>
+<nav id="nav" hidden><div class="wrap">
+ <a href="#checklist" data-v="checklist">Checklist</a>
+ <a href="#roteiro" data-v="roteiro">Roteiro</a>
+ <a href="#arquivos" data-v="arquivos">Arquivos</a>
+ <button class="add" id="addBtn">+ Adicionar</button>
+</div></nav>
+<main><div class="wrap">
+ <div id="gate" class="gate">
+  <p id="gmsg">Abrindo o app…</p>
+  <div id="loginBox" hidden>
+   <button class="btn pri wide" id="login">Entrar com Google</button>
+   <div class="or">ou com e-mail e senha</div>
+   <form id="emailForm" class="ef" autocomplete="on">
+    <label for="l-email">E-mail</label><input type="email" id="l-email" autocomplete="email" required>
+    <label for="l-pass">Senha</label><input type="password" id="l-pass" autocomplete="current-password" minlength="6" required>
+    <div class="acts"><button type="submit" class="btn pri" id="l-in">Entrar</button><button type="button" class="btn" id="l-new">Criar conta</button></div>
+    <button type="button" class="lnk" id="l-reset">Esqueci a senha</button>
+    <p class="hint">Primeira vez com e-mail e senha? Digite seu e-mail, escolha uma senha (mínimo 6 caracteres) e toque em Criar conta.</p>
+   </form>
+  </div>
+  <div id="verifyBox" hidden>
+   <div class="acts center"><button class="btn pri" id="v-ok">Já confirmei</button><button class="btn" id="v-again">Reenviar e-mail</button><button class="btn" id="v-out">Sair</button></div>
+  </div>
+  <button class="btn" id="gateOut" hidden>Sair e entrar com outra conta</button>
+ </div>
+ <div id="view"></div>
+ <footer id="foot" hidden>
+  <span id="who"></span>
+  <span id="net"></span>
+  <button class="lnk" id="install" hidden>Instalar app</button>
+  <button class="lnk" id="logout">Sair</button>
+ </footer>
+</div></main>
+
+<div class="ov" id="ov"><form class="modal" id="form" autocomplete="off">
+ <h3 id="fh">Novo item</h3>
+ <label for="f-cat">Categoria</label><select id="f-cat"></select>
+ <label for="f-title">Título</label><input type="text" id="f-title" required placeholder="Ex.: Passeio no Canal do Panamá">
+ <div class="two">
+  <div><label for="f-date">Dia</label><input type="date" id="f-date" min="2027-02-01" max="2027-02-20"></div>
+  <div><label for="f-time">Horário</label><input type="time" id="f-time"></div>
+ </div>
+ <label for="f-place">Local / endereço / localizador</label><input type="text" id="f-place">
+ <label for="f-link">Link (site, reserva, mapa, Google Drive…)</label><input type="url" id="f-link" placeholder="https://">
+ <label for="f-notes">Observações</label><textarea id="f-notes"></textarea>
+ <label class="chk"><input type="checkbox" id="f-done"> Pronto / resolvido</label>
+ <label>Arquivos (fotos e PDFs de até 700 KB)</label>
+ <div class="fl" id="fl"></div>
+ <input type="file" id="f-file" multiple accept="image/*,application/pdf" aria-label="Anexar arquivo">
+ <div class="by" id="fby"></div>
+ <div class="acts">
+  <button type="button" class="btn del" id="fdel">Apagar</button>
+  <button type="button" class="btn" id="fcancel">Cancelar</button>
+  <button type="submit" class="btn pri" id="fsave">Salvar</button>
+ </div>
+</form></div>
+<div class="ov" id="pv"><div class="viewer"><button class="btn" id="pvx">Fechar</button><img id="pvimg" alt=""></div></div>
+<div class="status" id="status" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
