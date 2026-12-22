@@ -167,7 +167,7 @@ async function openFile(id){
 /* ---------- hotel suggestions ---------- */
 async function saveSug(key){
  const [sk,name]=key.split('|');const st=STAGES.find(x=>x.k===sk);const h=st?.groups.flatMap(g=>g.h).find(x=>x.n===name);if(!h)return;
- try{await addDoc(collection(db,'items'),{cat:'hosp',title:`Opção: ${h.n} (${st.n})`,sug:h.n,date:st.date,notes:h.t+(h.r?' Quarto: '+h.r:'')+(h.p?' Total da estadia: '+h.p+'.':'')+' Ainda não reservado.',link:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.q||h.n+' Panama'),done:false,files:[],byName:nm(),at:Date.now()});toast('Salvo em Hospedagens')}catch(err){fail(err);render()}
+ try{await addDoc(collection(db,'items'),{cat:'hosp',title:`Opção: ${h.n} (${st.n})`,sug:h.n,date:st.date,notes:h.t+(h.r?' Quarto: '+h.r:'')+(h.p?' Total da estadia: '+h.p+(h.cafe?', café da manhã incluso':'')+'.':'')+' Ainda não reservado.',link:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.q||h.n+' Panama'),done:false,files:[],byName:nm(),at:Date.now()});toast('Salvo em Hospedagens')}catch(err){fail(err);render()}
 }
 
 /* ---------- seed ---------- */
