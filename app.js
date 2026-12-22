@@ -76,10 +76,11 @@ function render(){
    return `<section class="sec" id="d${d}" style="--c:${PH[p].c}"><div class="dhead"><b>${String(d).padStart(2,'0')}</b><span>${esc(fmtDate(iso(d)))} · ${esc(PH[p].n)}</span>${t?`<small>${esc(t)}</small>`:''}</div>${list.map(i=>row(i,false)).join('')||'<div class="empty">Dia livre por enquanto.</div>'}<button class="more" data-newday="${d}">+ Adicionar neste dia</button></section>`}).join('')}
    ${other.length?`<section class="sec"><h2>Outras datas</h2>${other.map(i=>row(i)).join('')}</section>`:''}</div>`;
  }else if(view==='hoteis'){
+  const safe=u=>typeof u==='string'&&u.startsWith('https://');
   const mapUrl=h=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.q||h.n+' Panama');
   v.innerHTML=`<p class="note">Sugestões para cada etapa, não são reservas. Toque em "Salvar opção" para levar um hotel para a checklist (em Hospedagens) e conversar com a Carpe Diem.</p><div class="days">${STAGES.map(st=>`<section class="sec" style="--c:${st.c}"><div class="dhead"><b style="font-size:22px">${esc(st.n)}</b><small>${esc(st.d)}</small></div><p class="note" style="margin:6px 0 4px">${esc(st.intro)}</p>
    ${st.groups.map(g=>`<h3 class="gh${g.ag?' ag':''}">${esc(g.n)}</h3>${g.h.map(h=>{const saved=items.find(i=>i.sug===h.n);
-    return `<div class="hotel"><div class="hb"><b>${esc(h.n)}</b><span>${esc(h.t)}</span>${h.r?`<span class="rm">Quarto: ${esc(h.r)}</span>`:''}${h.p?`<span class="pr">Total da estadia: ${esc(h.p)}${h.cafe?' · café da manhã incluso':''}</span>`:''}<a href="${mapUrl(h)}" target="_blank" rel="noopener">Ver no mapa</a></div>${saved?`<button class="btn sm on" data-ed="${esc(saved.id)}">Salvo</button>`:`<button class="btn sm" data-sug="${esc(st.k)}|${esc(h.n)}">Salvar opção</button>`}</div>`}).join('')}`).join('')}</section>`).join('')}</div>`;
+    return `<div class="hotel"><div class="hb"><b>${esc(h.n)}</b><span>${esc(h.t)}</span>${h.r?`<span class="rm">Quarto: ${esc(h.r)}</span>`:''}${h.p?`<span class="pr">${h.est?'Estimativa 3 noites':'Total da estadia'}: ${esc(h.p)}${h.cafe?' · café da manhã incluso':''}</span>`:''}<span class="lk">${safe(h.u)?`<a href="${esc(h.u)}" target="_blank" rel="noopener">Site do hotel</a>`:''}${safe(h.b)?`<a href="${esc(h.b)}" target="_blank" rel="noopener">${esc(h.bn||'Booking')}</a>`:''}<a href="${mapUrl(h)}" target="_blank" rel="noopener">Mapa</a></span></div>${saved?`<button class="btn sm on" data-ed="${esc(saved.id)}">Salvo</button>`:`<button class="btn sm" data-sug="${esc(st.k)}|${esc(h.n)}">Salvar opção</button>`}</div>`}).join('')}`).join('')}</section>`).join('')}</div>`;
  }else{
   const files=[];items.forEach(i=>{(i.files||[]).forEach(f=>files.push({f,i}));if(okUrl(i.link))files.push({l:i.link,i})});
   v.innerHTML=`<p class="note">Vouchers, passagens, reservas, seguro e links de todos os itens, num lugar só. Para anexar, abra um item (ou toque em Adicionar) e envie o arquivo.</p>
@@ -167,7 +168,7 @@ async function openFile(id){
 /* ---------- hotel suggestions ---------- */
 async function saveSug(key){
  const [sk,name]=key.split('|');const st=STAGES.find(x=>x.k===sk);const h=st?.groups.flatMap(g=>g.h).find(x=>x.n===name);if(!h)return;
- try{await addDoc(collection(db,'items'),{cat:'hosp',title:`Opção: ${h.n} (${st.n})`,sug:h.n,date:st.date,notes:h.t+(h.r?' Quarto: '+h.r:'')+(h.p?' Total da estadia: '+h.p+(h.cafe?', café da manhã incluso':'')+'.':'')+' Ainda não reservado.',link:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.q||h.n+' Panama'),done:false,files:[],byName:nm(),at:Date.now()});toast('Salvo em Hospedagens')}catch(err){fail(err);render()}
+ try{await addDoc(collection(db,'items'),{cat:'hosp',title:`Opção: ${h.n} (${st.n})`,sug:h.n,date:st.date,notes:h.t+(h.r?' Quarto: '+h.r:'')+(h.p?(h.est?' Estimativa 3 noites: ':' Total da estadia: ')+h.p+(h.cafe?', café da manhã incluso':'')+(/[.]$/.test(h.p)?'':'.'):'')+' Ainda não reservado.',link:h.u||h.b||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.q||h.n+' Panama'),done:false,files:[],byName:nm(),at:Date.now()});toast('Salvo em Hospedagens')}catch(err){fail(err);render()}
 }
 
 /* ---------- seed ---------- */

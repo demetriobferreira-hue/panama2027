@@ -111,3 +111,5 @@ nav .wrap,.chips{scrollbar-width:none}nav .wrap::-webkit-scrollbar,.chips::-webk
 .hb .pr{color:var(--ink);font-weight:600}
 .gh.ag{color:var(--ink)}
 .hb .rm{color:var(--ink);font-size:14px}
+.hb .lk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+.hb .lk a{align-self:auto;color:var(--ink);font-weight:600;text-decoration:underline}
