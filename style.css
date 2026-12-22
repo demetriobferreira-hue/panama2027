@@ -110,3 +110,4 @@ nav .wrap,.chips{scrollbar-width:none}nav .wrap::-webkit-scrollbar,.chips::-webk
 @media(max-width:480px){nav a{padding:14px 7px;font-size:14px}.add{padding:10px 10px;font-size:14px}}
 .hb .pr{color:var(--ink);font-weight:600}
 .gh.ag{color:var(--ink)}
+.hb .rm{color:var(--ink);font-size:14px}
