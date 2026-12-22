@@ -5,7 +5,7 @@ export const STAGES=[
   groups:[
    {n:'Orçamento da Carpe Diem (06 a 09/02, café da manhã incluso)',ag:true,h:[
     {n:'Decapolis Hotel Panama City',t:'Opção 1.',r:'Deluxe Room King Bed (quarto deluxe, cama king size).',cafe:true,p:'R$\u00a02.370,82',q:'Decapolis Hotel Panama City'},
-    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',cafe:true,p:'R$\u00a03.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'},
+    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',r:'Standard King (quarto padrão, cama king size).',cafe:true,p:'R$\u00a03.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'},
     {n:'JW Marriott Panama',t:'Opção 3. Torre à beira-mar em Punta Pacífica, com vista para o oceano.',r:'Suíte de luxo, cama king size, vista parcial para o oceano.',cafe:true,p:'R$\u00a010.245,82'},
     {n:'Ramada Plaza by Wyndham Panama Punta Pacifica',t:'Opção 4. Em Punta Pacífica, perto do JW Marriott.',cafe:true,p:'R$\u00a02.320,82'}]},
    {n:'Casco Viejo (recomendado)',h:[
