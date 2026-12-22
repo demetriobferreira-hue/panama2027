@@ -113,3 +113,10 @@ nav .wrap,.chips{scrollbar-width:none}nav .wrap::-webkit-scrollbar,.chips::-webk
 .hb .rm{color:var(--ink);font-size:14px}
 .hb .lk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
 .hb .lk a{align-self:auto;color:var(--ink);font-weight:600;text-decoration:underline}
+.crit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 4px;font-size:14px}
+.crit ol{margin:6px 0;padding-left:20px}
+.crit p{margin:6px 0;font-weight:600}
+.crit small{color:var(--mut)}
+.hb .chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.hb .chips i{font-style:normal;font-size:12px;padding:1px 8px;border-radius:999px;border:1px dashed var(--line);color:var(--mut)}
+.hb .chips i.ok{border:1px solid var(--sea);color:var(--ink)}
