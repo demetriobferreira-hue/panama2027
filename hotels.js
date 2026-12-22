@@ -5,14 +5,14 @@ export const STAGES=[
   groups:[
    {n:'Orçamento da Carpe Diem (06 a 09/02)',ag:true,h:[
     {n:'Decapolis Hotel Panama City',t:'Opção 1.',p:'R$ 2.370,82',q:'Decapolis Hotel Panama City'},
-    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',p:'R$ 3.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'}]},
+    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',p:'R$ 3.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'},
+    {n:'JW Marriott Panama',t:'Opção 3. Torre à beira-mar em Punta Pacífica, com vista para o oceano.',p:'R$ 10.245,82'}]},
    {n:'Casco Viejo (recomendado)',h:[
     {n:'Sofitel Legend Casco Viejo',t:'Luxo à beira da baía, com piscina e vista para o skyline.'},
     {n:'Hotel La Compañía',t:'Hotel boutique em prédios históricos restaurados, no coração do Casco.'},
     {n:'American Trade Hotel',t:'Prédio histórico com rooftop e bar de jazz, muito charmoso.'}]},
    {n:'Área moderna',h:[
     {n:'Waldorf Astoria Panama',t:'Clássico de luxo na região bancária, perto de restaurantes.'},
-    {n:'JW Marriott Panama',t:'Torre à beira-mar em Punta Pacífica, com vista para o oceano.'},
     {n:'The Santa Maria, a Luxury Collection Hotel',t:'Resort urbano com campo de golfe, mais afastado do centro.'}]}]},
  {k:'blas',n:'San Blas',d:'09 a 11/02 · 2 noites',date:'2027-02-09',c:'#16a7a2',
   intro:'A ideia é um catamarã sofisticado, privativo e com tripulação. Em terra, as opções nas ilhas são rústicas (cabanas simples, banheiro compartilhado em algumas).',
