@@ -108,3 +108,5 @@ nav .wrap,.chips{scrollbar-width:none}nav .wrap::-webkit-scrollbar,.chips::-webk
 .btn.sm{padding:8px 12px;font-size:14px;flex:none}
 .btn.sm.on{background:var(--sea);color:#fff;border-color:var(--sea)}
 @media(max-width:480px){nav a{padding:14px 7px;font-size:14px}.add{padding:10px 10px;font-size:14px}}
+.gh.ag{color:var(--ink)}.gh.ag:after{content:" · enviado pela agência";font-weight:400;color:var(--mut);font-size:13px}
+.hb .pr{color:var(--ink);font-weight:600}

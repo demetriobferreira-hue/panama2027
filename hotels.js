@@ -3,6 +3,8 @@ export const STAGES=[
  {k:'cidade',n:'Cidade do Panamá',d:'06 a 09/02 · 3 noites',date:'2027-02-06',c:'#d21034',
   intro:'Casco Viejo é a sugestão principal: centro histórico, dá pra fazer tudo a pé, com rooftops e restaurantes. A área moderna fica mais perto dos shoppings.',
   groups:[
+   {n:'Orçamento da Carpe Diem',ag:true,h:[
+    {n:'Decapolis Hotel Panama City',t:'Opção da agência. Check-in 06/02, check-out 09/02.',p:'2.370,82',q:'Decapolis Hotel Panama City'}]},
    {n:'Casco Viejo (recomendado)',h:[
     {n:'Sofitel Legend Casco Viejo',t:'Luxo à beira da baía, com piscina e vista para o skyline.'},
     {n:'Hotel La Compañía',t:'Hotel boutique em prédios históricos restaurados, no coração do Casco.'},
