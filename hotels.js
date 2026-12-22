@@ -3,11 +3,11 @@ export const STAGES=[
  {k:'cidade',n:'Cidade do Panamá',d:'06 a 09/02 · 3 noites',date:'2027-02-06',c:'#d21034',
   intro:'Casco Viejo é a sugestão principal: centro histórico, dá pra fazer tudo a pé, com rooftops e restaurantes. A área moderna fica mais perto dos shoppings.',
   groups:[
-   {n:'Orçamento da Carpe Diem (06 a 09/02)',ag:true,h:[
-    {n:'Decapolis Hotel Panama City',t:'Opção 1.',p:'R$\u00a02.370,82',q:'Decapolis Hotel Panama City'},
-    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',p:'R$\u00a03.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'},
-    {n:'JW Marriott Panama',t:'Opção 3. Torre à beira-mar em Punta Pacífica, com vista para o oceano.',r:'Suíte de luxo, cama king size, vista parcial para o oceano.',p:'R$\u00a010.245,82'},
-    {n:'Ramada Plaza by Wyndham Panama Punta Pacifica',t:'Opção 4. Em Punta Pacífica, perto do JW Marriott.',p:'R$\u00a02.320,82'}]},
+   {n:'Orçamento da Carpe Diem (06 a 09/02, café da manhã incluso)',ag:true,h:[
+    {n:'Decapolis Hotel Panama City',t:'Opção 1.',cafe:true,p:'R$\u00a02.370,82',q:'Decapolis Hotel Panama City'},
+    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',cafe:true,p:'R$\u00a03.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'},
+    {n:'JW Marriott Panama',t:'Opção 3. Torre à beira-mar em Punta Pacífica, com vista para o oceano.',r:'Suíte de luxo, cama king size, vista parcial para o oceano.',cafe:true,p:'R$\u00a010.245,82'},
+    {n:'Ramada Plaza by Wyndham Panama Punta Pacifica',t:'Opção 4. Em Punta Pacífica, perto do JW Marriott.',cafe:true,p:'R$\u00a02.320,82'}]},
    {n:'Casco Viejo (recomendado)',h:[
     {n:'Sofitel Legend Casco Viejo',t:'Luxo à beira da baía, com piscina e vista para o skyline.'},
     {n:'Hotel La Compañía',t:'Hotel boutique em prédios históricos restaurados, no coração do Casco.'},
