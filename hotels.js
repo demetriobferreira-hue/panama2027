@@ -4,10 +4,10 @@ export const STAGES=[
   intro:'Casco Viejo é a sugestão principal: centro histórico, dá pra fazer tudo a pé, com rooftops e restaurantes. A área moderna fica mais perto dos shoppings.',
   groups:[
    {n:'Orçamento da Carpe Diem (06 a 09/02)',ag:true,h:[
-    {n:'Decapolis Hotel Panama City',t:'Opção 1.',p:'R$ 2.370,82',q:'Decapolis Hotel Panama City'},
-    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',p:'R$ 3.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'},
-    {n:'JW Marriott Panama',t:'Opção 3. Torre à beira-mar em Punta Pacífica, com vista para o oceano.',p:'R$ 10.245,82'},
-    {n:'Ramada Plaza by Wyndham Panama Punta Pacifica',t:'Opção 4. Em Punta Pacífica, perto do JW Marriott.',p:'R$ 2.320,82'}]},
+    {n:'Decapolis Hotel Panama City',t:'Opção 1.',p:'R$\u00a02.370,82',q:'Decapolis Hotel Panama City'},
+    {n:'Courtyard by Marriott Panama Multiplaza Mall',t:'Opção 2. Ao lado do shopping Multiplaza.',p:'R$\u00a03.655,82',q:'Courtyard by Marriott Panama Multiplaza Mall'},
+    {n:'JW Marriott Panama',t:'Opção 3. Torre à beira-mar em Punta Pacífica, com vista para o oceano.',p:'R$\u00a010.245,82'},
+    {n:'Ramada Plaza by Wyndham Panama Punta Pacifica',t:'Opção 4. Em Punta Pacífica, perto do JW Marriott.',p:'R$\u00a02.320,82'}]},
    {n:'Casco Viejo (recomendado)',h:[
     {n:'Sofitel Legend Casco Viejo',t:'Luxo à beira da baía, com piscina e vista para o skyline.'},
     {n:'Hotel La Compañía',t:'Hotel boutique em prédios históricos restaurados, no coração do Casco.'},
