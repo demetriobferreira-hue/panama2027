@@ -2,6 +2,7 @@ import {initializeApp,getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedir
  initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,addDoc,updateDoc,deleteDoc,getDoc,writeBatch} from './firebase.js';
 import {firebaseConfig} from './config.js';
 import {SEED} from './seed.js';
+import {STAGES} from './hotels.js';
 
 const CATS=[
  {k:'aereo',n:'Aéreos',c:'#3b6fd8'},
@@ -20,7 +21,7 @@ const iso=d=>'2027-02-'+String(d).padStart(2,'0');
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>typeof u==='string'&&/^https:\/\//i.test(u);
-const VIEWS=['checklist','roteiro','arquivos'];
+const VIEWS=['checklist','roteiro','hoteis','arquivos'];
 
 let items=[],loaded=false,fresh=false,filter='all',editing=null,editFiles=[],me=null,db=null,unsub=null,installEvt=null;
 let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'checklist';
@@ -74,6 +75,11 @@ function render(){
   v.innerHTML=`<p class="note">Tudo que tem dia marcado aparece aqui, em ordem de horário. Toque num dia da faixa azul para pular direto.</p><div class="days">${DAYS.map(([d,p,t])=>{const list=items.filter(i=>i.date===iso(d)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
    return `<section class="sec" id="d${d}" style="--c:${PH[p].c}"><div class="dhead"><b>${String(d).padStart(2,'0')}</b><span>${esc(fmtDate(iso(d)))} · ${esc(PH[p].n)}</span>${t?`<small>${esc(t)}</small>`:''}</div>${list.map(i=>row(i,false)).join('')||'<div class="empty">Dia livre por enquanto.</div>'}<button class="more" data-newday="${d}">+ Adicionar neste dia</button></section>`}).join('')}
    ${other.length?`<section class="sec"><h2>Outras datas</h2>${other.map(i=>row(i)).join('')}</section>`:''}</div>`;
+ }else if(view==='hoteis'){
+  const mapUrl=h=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.q||h.n+' Panama');
+  v.innerHTML=`<p class="note">Sugestões para cada etapa, não são reservas. Toque em "Salvar opção" para levar um hotel para a checklist (em Hospedagens) e conversar com a Carpe Diem.</p><div class="days">${STAGES.map(st=>`<section class="sec" style="--c:${st.c}"><div class="dhead"><b style="font-size:22px">${esc(st.n)}</b><small>${esc(st.d)}</small></div><p class="note" style="margin:6px 0 4px">${esc(st.intro)}</p>
+   ${st.groups.map(g=>`<h3 class="gh">${esc(g.n)}</h3>${g.h.map(h=>{const saved=items.find(i=>i.sug===h.n);
+    return `<div class="hotel"><div class="hb"><b>${esc(h.n)}</b><span>${esc(h.t)}</span><a href="${mapUrl(h)}" target="_blank" rel="noopener">Ver no mapa</a></div>${saved?`<button class="btn sm on" data-ed="${esc(saved.id)}">Salvo</button>`:`<button class="btn sm" data-sug="${esc(st.k)}|${esc(h.n)}">Salvar opção</button>`}</div>`}).join('')}`).join('')}</section>`).join('')}</div>`;
  }else{
   const files=[];items.forEach(i=>{(i.files||[]).forEach(f=>files.push({f,i}));if(okUrl(i.link))files.push({l:i.link,i})});
   v.innerHTML=`<p class="note">Vouchers, passagens, reservas, seguro e links de todos os itens, num lugar só. Para anexar, abra um item (ou toque em Adicionar) e envie o arquivo.</p>
@@ -158,6 +164,12 @@ async function openFile(id){
  }catch(err){toast('Não deu para abrir o arquivo agora.');console.error(err)}
 }
 
+/* ---------- hotel suggestions ---------- */
+async function saveSug(key){
+ const [sk,name]=key.split('|');const st=STAGES.find(x=>x.k===sk);const h=st?.groups.flatMap(g=>g.h).find(x=>x.n===name);if(!h)return;
+ try{await addDoc(collection(db,'items'),{cat:'hosp',title:`Opção: ${h.n} (${st.n})`,sug:h.n,date:st.date,notes:h.t+' Sugestão do app, ainda não reservado.',link:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.q||h.n+' Panama'),done:false,files:[],byName:nm(),at:Date.now()});toast('Salvo em Hospedagens')}catch(err){fail(err);render()}
+}
+
 /* ---------- seed ---------- */
 async function seed(){
  const b=writeBatch(db),at=Date.now();
@@ -167,8 +179,9 @@ async function seed(){
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tg],[data-ed],[data-f],[data-new],[data-newday],[data-day],[data-rm],[data-open],#seed');if(!t)return;
+ const t=e.target.closest('[data-sug],[data-tg],[data-ed],[data-f],[data-new],[data-newday],[data-day],[data-rm],[data-open],#seed');if(!t)return;
  if(t.id==='seed'){t.disabled=true;seed()}
+ else if(t.dataset.sug){t.disabled=true;saveSug(t.dataset.sug)}
  else if(t.dataset.tg)toggle(t.dataset.tg);
  else if(t.dataset.ed)openEd(items.find(i=>i.id===t.dataset.ed));
  else if(t.dataset.f){filter=t.dataset.f;render()}
