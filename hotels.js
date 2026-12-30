@@ -21,11 +21,15 @@ export const STAGES=[
     {n:'Amarla',c:'pl',cq:'ex',t:'Casarão com só 8 quartos, só para adultos.',p:'cerca de R$\u00a05.000 sem café.',est:true,q:'Amarla Casco Viejo Panama',u:'https://amarla.pa/',b:'https://www.booking.com/hotel/pa/amarla-panama-boutique.html'},
     {n:'Las Clementinas',c:'pl',cq:'e',t:'Casarão dos anos 1930 com suítes amplas tipo apartamento e jardim.',p:'de R$\u00a02.700 a R$\u00a04.200 sem café.',est:true,q:'Las Clementinas Casco Viejo Panama',b:'https://m.booking.com/hotel/pa/las-clementinas.html'},
     {n:'Tántalo',c:'pe',cq:'',t:'Não recomendado: quartos decorados por artistas e terraço famoso, mas música alta até umas 2h.',q:'Tantalo Hotel Casco Viejo Panama',b:'https://www.hotels.com/ho401801',bn:'Hotels.com'}]}]},
- {k:'blas',n:'San Blas',d:'09 a 11/02 · 2 noites',date:'2027-02-09',c:'#16a7a2',
-  intro:'A ideia é um catamarã sofisticado, privativo e com tripulação. Em terra, as opções nas ilhas são rústicas (cabanas simples, banheiro compartilhado em algumas).',
+ {k:'blas',n:'San Blas',d:'09 a 12/02 ou 10 a 13/02 · 3 noites',date:'2027-02-09',c:'#16a7a2',
+  intro:'A ideia é um catamarã com tripulação, no máximo dois casais a bordo e banheiro privativo na cabine. Estimativas para o casal, sem traslado e taxas. Em terra, as opções nas ilhas são rústicas.',
   groups:[
-   {n:'Catamarã privativo (recomendado)',h:[
-    {n:'San Blas Catamaran',t:'Operadora de charters privativos com tripulação e refeições a bordo.',q:'San Blas Catamaran charter'}]},
+   {n:'Até dois casais, com banheiro privativo',h:[
+    {n:'Ohana (catamarã Leopard 43)',t:'Mais indicado. Só duas cabines de hóspedes e refeições incluídas. O site diz que recebe um grupo por vez. A cozinha é toda sem glúten. Mínimo de 3 noites. Confirmar vaga, preço no Carnaval e ar-condicionado.',r:'cama de casal e banheiro privativo.',p:'cerca de R$\u00a09.400 (US$\u00a0275 por pessoa por noite)',est:true,q:'San Blas Islands',u:'https://sanblas.pl/en/ohana/',un:'Site do barco'}]},
+   {n:'Outras referências de preço',h:[
+    {n:'Lagoon 52-G (cabine em barco compartilhado)',t:'Leva até 10 pessoas, acima do limite de dois casais. A operadora não vende cabines compartilhadas no Carnaval.',r:'cama de casal e banheiro privativo.',p:'cerca de R$\u00a011.400 (US$\u00a0335 por pessoa por noite)',est:true,q:'San Blas Islands',u:'https://www.ampatours.com/san-blas-catamaran-lagoon-52-g/',un:'Site do barco'},
+    {n:'Lagoon 42 (barco só para o casal)',t:'Barco inteiro, sem outros hóspedes. É a opção mais cara.',p:'cerca de R$\u00a032.400 (US$\u00a01.900 por noite)',est:true,q:'San Blas Islands',u:'https://www.ampatours.com/san-blas-catamaran-lagoon-42/',un:'Site do barco'},
+    {n:'San Blas Catamaran',t:'Operadora de charters privativos com tripulação e refeições a bordo. Ainda sem preço para as datas.',q:'San Blas Catamaran charter'}]},
    {n:'Em terra (rústico)',h:[
     {n:'Yandup Island Lodge',t:'Cabanas sobre a água numa ilha particular, das mais confortáveis da região.'},
     {n:'Isla Diablo',t:'Ilha pequena com cabanas simples e praia de areia branca.',q:'Isla Diablo San Blas'},
@@ -40,3 +44,10 @@ export const STAGES=[
     {n:'Riu Playa Blanca',t:'All-inclusive grande e completo, bom custo-benefício.',q:'Riu Playa Blanca Panama'},
     {n:'Bijao Beach Resort',t:'All-inclusive com parque aquático, perto de Santa Clara.',q:'Bijao Beach Resort Panama'}]}]}
 ];
+// Estimativa de custo por data de saída para San Blas (não é cotação).
+export const COSTS={
+ intro:'Para o casal, com o Hilton na capital e o catamarã Ohana. São preços de internet de 29/12/2026, com dólar a R$\u00a05,68, sem vaga confirmada.',
+ opts:[
+  {n:'Saída no Carnaval',d:'San Blas de 09 a 12/02',l:[['Hilton, 5 noites','R$\u00a010,4 mil'],['Catamarã, 3 noites','R$\u00a09,4 mil'],['Traslado e taxa de San Blas','R$\u00a02,0 mil'],['Passeios: Canal e Gamboa','R$\u00a01,8 mil']],t:'R$\u00a023,6 mil',o:'Dia 13/02 inteiro para compras. O preço do barco pode subir no Carnaval.'},
+  {n:'Saída depois do Carnaval',d:'San Blas de 10 a 13/02',l:[['Hilton, 5 noites','R$\u00a010,4 mil'],['Catamarã, 3 noites','R$\u00a09,4 mil'],['Traslado e taxa de San Blas','R$\u00a02,0 mil'],['Passeios: Canal, Gamboa e Portobelo','R$\u00a02,9 mil']],t:'R$\u00a024,7 mil',o:'Há operadora que ainda conta 10/02 como Carnaval. Compras só na tarde de 13/02 e na manhã de 14/02.'}],
+ note:'Fora da conta: voos, refeições na cidade, compras, traslados na capital, seguro, gorjetas e hotel em Brasília. Falta confirmar o preço do Hilton nas datas e se inclui café.'};
